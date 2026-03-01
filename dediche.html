@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Vostre Dediche | Carnevale di Trino 2026</title>
+    <meta name="description" content="Le dediche e i pensieri lasciati per il Carnevale di Trino 2026.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Poppins:wght@400;700;900&family=Quicksand:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <nav id="navbar">
+        <div class="logo"><a href="index.html">Carnevale Trino</a></div>
+        <div class="hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="galleria.html">Galleria</a></li>
+            <li><a href="dediche.html" style="color: var(--accent-red);">Dediche</a></li>
+            <li><a href="contribuisci.html">Contribuisci</a></li>
+        </ul>
+    </nav>
+
+    <div class="page-header">
+        <h1 data-aos="fade-down" data-aos-duration="1000">❤️ Le Vostre Dediche</h1>
+        <p data-aos="fade-up" data-aos-delay="300">Tutti i pensieri e i ricordi che avete voluto condividere con noi</p>
+    </div>
+
+    <section class="section-padding light-bg" style="min-height: 50vh;">
+        <div class="container">
+
+            <!-- Loader -->
+            <div class="loader-container" id="dedicheLoader">
+                <div class="loader"></div>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="dedicheEmpty" style="display: none;">
+                <span class="emoji">📝</span>
+                <p>Ancora nessuna dedica. Sii il primo a scriverne una dalla sezione Contribuisci!</p>
+            </div>
+
+            <!-- Griglia Dediche -->
+            <div class="dediche-scroll" id="dedicheGrid" style="display: none;"></div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <span class="handwritten-footer">Carnevale di Trino 2026</span>
+            <p>Carnevale di Trino 2026 - Un progetto per celebrare il nostro Capitano e la nostra Castellana.</p>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="galleria.html">Galleria</a>
+                <a href="dediche.html">Dediche</a>
+                <a href="contribuisci.html">📸 Contribuisci</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== CONFIGURAZIONE =====
+        const API_URL = 'https://script.google.com/macros/s/AKfycbz8iCHyYVRr9PvFe6M_enahZXJBCBvz1WyBWYI42jSZAbMIGJOXVhIz-XqSn4snOVcD/exec'; // Inserisci l'URL del Web App dopo il deploy
+
+        document.addEventListener("DOMContentLoaded", async function () {
+            // Nav scroll
+            const navbar = document.getElementById("navbar");
+            window.addEventListener("scroll", () => {
+                navbar.classList.toggle("scrolled", window.scrollY > 50);
+            });
+
+            // Hamburger
+            const hamburger = document.getElementById("hamburger");
+            const navLinks = document.getElementById("navLinks");
+            hamburger.addEventListener("click", () => {
+                hamburger.classList.toggle("active");
+                navLinks.classList.toggle("open");
+            });
+
+            // Carica dati
+            await loadDediche();
+        });
+
+        async function loadDediche() {
+            const loader = document.getElementById("dedicheLoader");
+            const empty = document.getElementById("dedicheEmpty");
+            const grid = document.getElementById("dedicheGrid");
+
+            try {
+                const res = await fetch(API_URL + '?action=getDediche');
+                const json = await res.json();
+
+                if (!json.success) throw new Error(json.error);
+
+                const dedicheRaw = json.data || [];
+                const dediche = dedicheRaw.map(m => {
+                    const norm = {};
+                    for (let k in m) norm[k.toLowerCase().trim()] = m[k];
+                    return norm;
+                });
+
+                loader.style.display = "none";
+
+                if (dediche.length === 0) {
+                    empty.style.display = "block";
+                    return;
+                }
+
+                grid.style.display = "grid";
+                renderDediche(dediche);
+                if (typeof AOS !== 'undefined') AOS.refresh();
+
+            } catch (err) {
+                console.error("Errore caricamento dediche:", err);
+                loader.style.display = "none";
+                empty.style.display = "block";
+                empty.querySelector("p").textContent = "Errore nel caricamento. Riprova più tardi.";
+            }
+        }
+
+        function renderDediche(dediche) {
+            const grid = document.getElementById("dedicheGrid");
+            grid.innerHTML = '';
+
+            dediche.forEach((m, index) => {
+                const item = document.createElement("div");
+                item.className = "dedica-card";
+                item.setAttribute("data-aos", "fade-up");
+                item.setAttribute("data-aos-delay", `${(index % 6) * 100}`);
+
+                let contentHtml = '';
+                const testod = m.dedica || m.mess || m.messaggio || '';
+                if (testod) contentHtml += `<span class="dedica-text">"${testod}"</span>`;
+
+                item.innerHTML = `
+                    <div style="position: relative; z-index: 5; display: flex; flex-direction: column;">
+                        ${contentHtml}
+                        <span class="dedica-autore">Da ${m.nome}</span>
+                    </div>
+                `;
+                grid.appendChild(item);
+            });
+        }
+    </script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            AOS.init({
+                duration: 800,
+                once: true,
+                offset: 50
+            });
+        });
+    </script>
+
+    <style>
+        /* Stili specifici per la pagina dediche */
+        .dediche-scroll {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .dedica-card {
+            padding: 25px 15px;
+            position: relative;
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .dedica-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .dedica-card::before {
+            content: '❝';
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            font-size: 4.5rem;
+            font-family: Georgia, serif;
+            color: rgba(255, 71, 87, 0.1);
+            line-height: 1;
+        }
+
+        .dedica-text {
+            font-family: var(--font-handwriting);
+            font-size: 1.8rem;
+            color: var(--text-main);
+            line-height: 1.4;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .dedica-autore {
+            font-family: var(--font-heading);
+            font-weight: 800;
+            color: var(--accent-red);
+            font-size: 1.1rem;
+            display: inline-block;
+            background: rgba(255, 71, 87, 0.05);
+            padding: 5px 15px;
+            border-radius: 20px;
+            align-self: flex-start;
+        }
+
+        .dedica-media {
+            margin: 15px 0;
+        }
+
+        .dedica-media audio {
+            width: 100%;
+        }
+
+        .dedica-media video {
+            width: 100%;
+            border-radius: var(--radius-sm);
+        }
+
+        .membro-audio {
+            padding: 10px;
+        }
+
+        .membro-audio audio {
+            width: 100%;
+        }
+
+        .membro-video {
+            padding: 10px;
+        }
+
+        .membro-video video {
+            width: 100%;
+            border-radius: var(--radius-sm);
+        }
+
+        @media screen and (max-width: 600px) {
+            .dediche-scroll {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+</body>
+
+</html>

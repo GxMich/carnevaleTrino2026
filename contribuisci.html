@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contribuisci | Carnevale di Trino 2026</title>
+    <meta name="description"
+        content="Lascia una dedica per il Carnevale di Trino 2026. Condividi i tuoi pensieri e ricordi!">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Poppins:wght@400;700;900&family=Quicksand:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .contribuisci-hero {
+            padding: 160px 0 60px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(255, 71, 87, 0.08), rgba(30, 144, 255, 0.08), rgba(255, 165, 2, 0.08));
+        }
+
+        .contribuisci-hero h1 {
+            font-size: 3.5rem;
+            color: var(--text-main);
+        }
+
+        .contribuisci-hero .emoji-big {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .contribuisci-hero p {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            max-width: 600px;
+            margin: 15px auto 0;
+        }
+
+        .upload-section {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .upload-card {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 30px;
+        }
+
+        .upload-card h3 {
+            font-size: 1.6rem;
+            color: var(--text-main);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .upload-card .form-group {
+            margin-bottom: 20px;
+        }
+
+        .upload-card label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        .upload-card .form-input,
+        .upload-card .form-select,
+        .upload-card .form-textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: var(--bg-alt);
+            border: 2px solid transparent;
+            border-radius: var(--radius-sm);
+            color: var(--text-main);
+            font-size: 1rem;
+            font-family: var(--font-body);
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .upload-card .form-input:focus,
+        .upload-card .form-select:focus,
+        .upload-card .form-textarea:focus {
+            border-color: var(--accent-red);
+        }
+
+        .upload-card .form-textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .public-upload-area {
+            border: 3px dashed rgba(255, 71, 87, 0.3);
+            border-radius: var(--radius-lg);
+            padding: 50px 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: rgba(255, 71, 87, 0.03);
+        }
+
+        .public-upload-area:hover {
+            border-color: var(--accent-red);
+            background: rgba(255, 71, 87, 0.06);
+            transform: translateY(-2px);
+        }
+
+        .public-upload-area .upload-icon {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .public-upload-area p {
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .public-upload-area small {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .public-upload-area input[type="file"] {
+            display: none;
+        }
+
+        .preview-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .preview-grid .preview-item {
+            width: 100px;
+            height: 100px;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .preview-grid .preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .preview-grid .preview-item .remove-btn {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            background: var(--accent-red);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--bg-alt);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .progress-bar .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-red), var(--accent-yellow));
+            border-radius: 4px;
+            transition: width 0.3s;
+            width: 0%;
+        }
+
+        .success-message {
+            text-align: center;
+            padding: 40px;
+            display: none;
+        }
+
+        .success-message .checkmark {
+            font-size: 5rem;
+            display: block;
+            margin-bottom: 15px;
+            animation: bounceIn 0.5s;
+        }
+
+        .success-message h3 {
+            font-size: 1.8rem;
+            color: var(--accent-green);
+            margin-bottom: 10px;
+        }
+
+        .success-message p {
+            color: var(--text-muted);
+        }
+
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Dedica section */
+        .dedica-type-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .dedica-type-btn {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            border: 3px solid var(--bg-alt);
+            border-radius: var(--radius-md);
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: var(--font-heading);
+            font-weight: 700;
+        }
+
+        .dedica-type-btn:hover {
+            border-color: var(--accent-yellow);
+        }
+
+        .dedica-type-btn.active {
+            border-color: var(--accent-red);
+            background: rgba(255, 71, 87, 0.05);
+        }
+
+        .dedica-type-btn .icon {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .audio-recorder {
+            background: var(--bg-alt);
+            border-radius: var(--radius-md);
+            padding: 30px;
+            text-align: center;
+            display: none;
+        }
+
+        .record-btn {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            font-size: 2rem;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .record-btn.idle {
+            background: var(--accent-red);
+            color: white;
+        }
+
+        .record-btn.recording {
+            background: var(--accent-red);
+            color: white;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.5);
+            }
+
+            50% {
+                box-shadow: 0 0 0 20px rgba(255, 71, 87, 0);
+            }
+        }
+
+        .record-btn.done {
+            background: var(--accent-green);
+            color: white;
+        }
+
+        .audio-timer {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            margin-top: 15px;
+            color: var(--text-muted);
+        }
+
+        .audio-playback {
+            margin-top: 15px;
+        }
+
+        .audio-playback audio {
+            width: 100%;
+        }
+
+        @media (max-width: 600px) {
+            .contribuisci-hero h1 {
+                font-size: 2.4rem;
+            }
+
+            .upload-card {
+                padding: 25px;
+            }
+
+            .dedica-type-selector {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav id="navbar" class="scrolled">
+        <div class="logo"><a href="index.html">Carnevale Trino</a></div>
+        <div class="hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="galleria.html">Galleria</a></li>
+            <li><a href="dediche.html">Dediche</a></li>
+            <li><a href="contribuisci.html" style="color: var(--accent-red);">Contribuisci</a></li>
+        </ul>
+    </nav>
+
+    <div class="contribuisci-hero">
+        <span class="emoji-big">❤️</span>
+        <h1>Lascia una Dedica</h1>
+        <p>Scrivi un pensiero, un ringraziamento o un ricordo speciale per il Carnevale.</p>
+    </div>
+
+    <section class="section-padding">
+        <div class="upload-section">
+
+            <!-- UPLOAD DEDICA -->
+            <div class="upload-card" id="dedicaCard">
+                <h3>✍️ Scrivi la tua Dedica</h3>
+                <p style="margin-bottom: 20px; color: var(--text-muted); font-size: 0.9rem;">
+                    Lascia un messaggio che verrà mostrato pubblicamente sulla Bacheca delle Dediche.
+                </p>
+
+                <div class="form-group">
+                    <label>Il tuo Nome</label>
+                    <input type="text" class="form-input" id="autoreNome" placeholder="Es: Mario Rossi">
+                </div>
+
+                <div class="form-group">
+                    <label>La tua dedica</label>
+                    <textarea class="form-textarea" id="dedicaTesto"
+                        placeholder="Scrivi qui il tuo messaggio..."></textarea>
+                </div>
+
+                <button class="btn" onclick="uploadDedica()" style="width: 100%;" id="btnDedicaUpload">❤️ Invia
+                    Dedica</button>
+            </div>
+
+            <!-- SUCCESS MESSAGE -->
+            <div class="success-message" id="successMessage"
+                style="display: none; text-align: center; padding: 40px; background: white; border-radius: var(--radius-lg); box-shadow: var(--shadow-md);">
+                <span style="font-size: 4rem; display: block; margin-bottom: 20px;">✅</span>
+                <h3>Grazie!</h3>
+                <p>La tua dedica è stata salvata e sarà visibile nella bacheca!</p>
+                <div style="margin-top: 30px;">
+                    <a href="dediche.html" class="btn">Vai alle Dediche →</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <span class="handwritten-footer">Carnevale di Trino 2026</span>
+            <p>Carnevale di Trino 2026 - Un progetto per celebrare il nostro Capitano e la nostra Castellana.</p>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="galleria.html">Galleria</a>
+                <a href="dediche.html">Dediche</a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const API_URL = 'https://script.google.com/macros/s/AKfycbz8iCHyYVRr9PvFe6M_enahZXJBCBvz1WyBWYI42jSZAbMIGJOXVhIz-XqSn4snOVcD/exec';
+        document.addEventListener("DOMContentLoaded", function () {
+            // Hamburger
+            document.getElementById("hamburger").addEventListener("click", () => {
+                document.getElementById("hamburger").classList.toggle("active");
+                document.getElementById("navLinks").classList.toggle("open");
+            });
+        });
+
+        async function uploadDedica() {
+            const nome = document.getElementById('autoreNome').value.trim() || 'Anonimo';
+            const dedicaTesto = document.getElementById('dedicaTesto').value.trim();
+
+            if (!dedicaTesto) { showToast('Inserisci il testo della dedica', 'error'); return; }
+
+            const btn = document.getElementById('btnDedicaUpload');
+            btn.disabled = true;
+            btn.textContent = '⏳ Invio in corso...';
+
+            try {
+                const res = await fetch(API_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        action: 'publicAddDedica',
+                        nome: nome,
+                        dedica: dedicaTesto
+                    })
+                });
+                const json = await res.json();
+                if (json.success) {
+                    showToast('Dedica inviata con successo! ❤️', 'success');
+                    document.getElementById('autoreNome').value = '';
+                    document.getElementById('dedicaTesto').value = '';
+                    document.getElementById('dedicaCard').style.display = 'none';
+                    document.getElementById('successMessage').style.display = 'block';
+                } else {
+                    showToast(json.error, 'error');
+                }
+            } catch (err) {
+                showToast('Errore di connessione', 'error');
+            }
+            btn.disabled = false;
+            btn.textContent = '❤️ Invia Dedica';
+        }
+
+        function showToast(message, type) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type} show`;
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+    </script>
+
+</body>
+
+</html>

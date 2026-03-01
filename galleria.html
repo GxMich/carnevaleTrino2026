@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galleria Eventi | Carnevale di Trino 2026</title>
+    <meta name="description"
+        content="La galleria fotografica e video del Carnevale di Trino 2026. Rivivi i momenti più belli della manifestazione.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Poppins:wght@400;700;900&family=Quicksand:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="styles.css">
+    <script src="foto.js"></script>
+</head>
+
+<body>
+
+    <nav id="navbar">
+        <div class="logo"><a href="index.html">Carnevale Trino</a></div>
+        <div class="hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="galleria.html" style="color: var(--accent-red);">Galleria</a></li>
+            <li><a href="dediche.html">Dediche</a></li>
+            <li><a href="contribuisci.html">Contribuisci</a></li>
+        </ul>
+    </nav>
+
+    <div class="page-header">
+        <h1 data-aos="fade-down" data-aos-duration="1000">📸 Galleria Eventi</h1>
+        <p data-aos="fade-up" data-aos-delay="300">Rivivi ogni momento della sfilata</p>
+    </div>
+
+    <!-- Filtri Eventi -->
+    <section class="section-padding">
+        <div class="container">
+            <!-- Loader -->
+            <div class="loader-container" id="galleryLoader">
+                <div class="loader"></div>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="galleryEmpty" style="display: none;">
+                <span class="emoji">📷</span>
+                <p>Nessuna foto ancora... le aggiungeremo presto!</p>
+            </div>
+
+            <!-- Griglia Galleria -->
+            <div class="masonry-grid" id="galleryGrid" style="display: none;"></div>
+        </div>
+    </section>
+
+    <!-- Sezione Video -->
+    <section id="videoSection" class="section-padding light-bg" style="display: none;">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>🎬 I Video</h2>
+                <p>Riascolta la musica, il rumore della festa</p>
+            </div>
+            <div class="video-grid" id="videoGrid"></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <span class="handwritten-footer">Carnevale di Trino 2026</span>
+            <p>Carnevale di Trino 2026 - Un progetto per celebrare il nostro Capitano e la nostra Castellana.</p>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="galleria.html">Galleria</a>
+                <a href="dediche.html">Dediche</a>
+                <a href="contribuisci.html">📸 Contribuisci</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox-modal" class="modal">
+        <span class="close-modal">&times;</span>
+        <span class="modal-nav modal-prev" id="modalPrev">&#10094;</span>
+        <img class="modal-content" id="img-scelta">
+        <span class="modal-nav modal-next" id="modalNext">&#10095;</span>
+    </div>
+
+    <script>
+        // ===== CONFIGURAZIONE =====
+        const API_URL = 'https://script.google.com/macros/s/AKfycbz8iCHyYVRr9PvFe6M_enahZXJBCBvz1WyBWYI42jSZAbMIGJOXVhIz-XqSn4snOVcD/exec'; // Inserisci l'URL del Web App dopo il deploy
+
+        // ===== DATI =====
+        let allMedia = [];
+        let lightboxImages = [];
+        let lightboxIndex = 0;
+
+        document.addEventListener("DOMContentLoaded", async function () {
+            // Nav scroll
+            const navbar = document.getElementById("navbar");
+            window.addEventListener("scroll", () => {
+                navbar.classList.toggle("scrolled", window.scrollY > 50);
+            });
+
+            // Hamburger
+            const hamburger = document.getElementById("hamburger");
+            const navLinks = document.getElementById("navLinks");
+            hamburger.addEventListener("click", () => {
+                hamburger.classList.toggle("active");
+                navLinks.classList.toggle("open");
+            });
+
+            // Lightbox
+            setupLightbox();
+
+            // Carica dati
+            await loadGalleria();
+        });
+
+        async function loadGalleria() {
+            const loader = document.getElementById("galleryLoader");
+            const empty = document.getElementById("galleryEmpty");
+            const grid = document.getElementById("galleryGrid");
+
+            try {
+                if (typeof window.fotoData === 'undefined') {
+                    throw new Error('Dati foto non trovati. Esegui AggiornaGalleria.bat');
+                }
+                const data = window.fotoData;
+
+                allMedia = data || [];
+
+                loader.style.display = "none";
+
+                if (allMedia.length === 0) {
+                    empty.style.display = "block";
+                } else {
+                    grid.style.display = "block";
+                    renderGallery(allMedia);
+                }
+
+            } catch (err) {
+                console.error("Errore caricamento galleria:", err);
+                loader.style.display = "none";
+                empty.style.display = "block";
+                empty.querySelector("p").textContent = "Errore nel caricamento. Riprova più tardi.";
+            }
+        }
+
+
+
+        function renderGallery(media) {
+            const grid = document.getElementById("galleryGrid");
+            const videoGrid = document.getElementById("videoGrid");
+            const videoSection = document.getElementById("videoSection");
+
+            // Separa foto e video
+            const foto = media.filter(m => m.tipo === 'foto');
+            const video = media.filter(m => m.tipo === 'video');
+
+            // Render foto
+            grid.innerHTML = '';
+            foto.forEach((item, idx) => {
+                const div = document.createElement("div");
+                div.className = "masonry-item";
+                div.setAttribute("data-aos", "fade-up");
+                div.setAttribute("data-aos-delay", `${(idx % 6) * 100}`);
+                div.innerHTML = `
+                <img src="${item.url}" alt="${item.titolo || 'Foto Carnevale'}" class="lightbox-trigger" data-index="${idx}">
+            `;
+                grid.appendChild(div);
+            });
+
+            // Aggiorna immagini lightbox
+            lightboxImages = foto.map(f => f.url);
+            bindLightboxTriggers();
+
+            // Render video
+            if (video.length > 0) {
+                videoSection.style.display = "block";
+                videoGrid.innerHTML = '';
+                video.forEach((v, idx) => {
+                    const div = document.createElement("div");
+                    div.className = "video-container";
+                    div.setAttribute("data-aos", "fade-up");
+                    div.setAttribute("data-aos-delay", `${(idx % 2) * 200}`);
+                    // Converti URL YouTube in embed
+                    let embedUrl = v.url;
+                    if (embedUrl.includes("youtube.com/watch")) {
+                        const videoId = new URL(embedUrl).searchParams.get("v");
+                        embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?controls=1&rel=0`;
+                    } else if (embedUrl.includes("youtu.be/")) {
+                        const videoId = embedUrl.split("youtu.be/")[1].split("?")[0];
+                        embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?controls=1&rel=0`;
+                    }
+                    div.innerHTML = `<iframe src="${embedUrl}" allowfullscreen></iframe>`;
+                    videoGrid.appendChild(div);
+                });
+            } else {
+                videoSection.style.display = "none";
+            }
+
+            // Empty state
+            const empty = document.getElementById("galleryEmpty");
+            if (foto.length === 0 && video.length === 0) {
+                grid.style.display = "none";
+                empty.style.display = "block";
+            } else {
+                grid.style.display = "block";
+                empty.style.display = "none";
+            }
+
+            if (typeof AOS !== 'undefined') AOS.refresh();
+        }
+
+        // ===== LIGHTBOX =====
+        function setupLightbox() {
+            const modal = document.getElementById("lightbox-modal");
+            const modalImg = document.getElementById("img-scelta");
+            const closeBtn = document.querySelector(".close-modal");
+            const prevBtn = document.getElementById("modalPrev");
+            const nextBtn = document.getElementById("modalNext");
+
+            function openLightbox(index) {
+                lightboxIndex = index;
+                modal.style.display = "flex";
+                modalImg.src = lightboxImages[index];
+                document.body.style.overflow = "hidden";
+            }
+
+            function closeLightbox() {
+                modal.style.display = "none";
+                modalImg.src = "";
+                document.body.style.overflow = "auto";
+            }
+
+            function navigate(dir) {
+                lightboxIndex = (lightboxIndex + dir + lightboxImages.length) % lightboxImages.length;
+                modalImg.src = lightboxImages[lightboxIndex];
+            }
+
+            closeBtn.addEventListener("click", closeLightbox);
+            modal.addEventListener("click", (e) => { if (e.target === modal) closeLightbox(); });
+            prevBtn.addEventListener("click", (e) => { e.stopPropagation(); navigate(-1); });
+            nextBtn.addEventListener("click", (e) => { e.stopPropagation(); navigate(1); });
+            document.addEventListener("keydown", (e) => {
+                if (modal.style.display !== "flex") return;
+                if (e.key === "Escape") closeLightbox();
+                if (e.key === "ArrowLeft") navigate(-1);
+                if (e.key === "ArrowRight") navigate(1);
+            });
+
+            window._openLightbox = openLightbox;
+        }
+
+        function bindLightboxTriggers() {
+            document.querySelectorAll(".lightbox-trigger").forEach(img => {
+                img.addEventListener("click", function () {
+                    const idx = parseInt(this.dataset.index);
+                    window._openLightbox(idx);
+                });
+            });
+        }
+    </script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            AOS.init({
+                duration: 800,
+                once: true,
+                offset: 50
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Area | Carnevale di Trino 2026</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <style>
+        /* I tuoi stili originali di admin.html... */
+        .admin-hero {
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .upload-section {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .upload-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .public-upload-area {
+            border: 2px dashed #ccc;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        .public-upload-area:hover {
+            border-color: var(--accent-red);
+            background: #fff5f5;
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .preview-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            aspect-ratio: 1;
+        }
+
+        .preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .remove-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(255, 0, 0, 0.8);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: #eee;
+            border-radius: 5px;
+            overflow: hidden;
+            display: none;
+            margin-bottom: 15px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent-red);
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #333;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .toast.error {
+            background: #ff4757;
+        }
+
+        .toast.success {
+            background: #2ed573;
+        }
+
+        body {
+            background-color: #f8f9fa;
+        }
+    </style>
+</head>
+
+<body>
+    <nav id="navbar" class="scrolled">
+        <div class="logo"><a href="index.html">Carnevale Trino</a></div>
+        <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="galleria.html">Galleria</a></li>
+            <li><a href="dediche.html">Dediche</a></li>
+        </ul>
+    </nav>
+
+    <div class="admin-hero">
+        <span style="font-size: 3rem;">🔐</span>
+        <h2 style="font-family: var(--font-heading); color: var(--text-main);">Accesso Riservato</h2>
+        <p style="color: var(--text-muted)">Area Amministratore</p>
+    </div>
+
+    <section class="section-padding" style="padding-top: 20px;">
+        <div class="upload-section">
+
+            <div class="upload-card" id="loginCard">
+                <h3 style="margin-bottom: 15px; font-family: var(--font-heading);">Passo 1: Database</h3>
+                <div class="form-group">
+                    <label style="display:block; margin-bottom:5px; font-weight:600;">Password Amministratore</label>
+                    <input type="password" class="form-input" id="adminPwd" placeholder="Inserisci la password">
+                </div>
+                <button class="btn" style="width: 100%" onclick="loginDb()">🔓 Entra nel Database</button>
+            </div>
+
+            <div id="dashboardCard" style="display: none;">
+                <div class="upload-card">
+                    <h3 style="margin-bottom: 15px; font-family: var(--font-heading);">🖼️ Gestione Foto</h3>
+                    <p style="margin-bottom: 15px; font-size: 1rem; color: #333;">
+                        Il caricamento delle foto su Google Drive è stato disabilitato.
+                    </p>
+                    <div
+                        style="background: #f8f9fa; border-left: 4px solid var(--accent-red); padding: 15px; border-radius: 4px;">
+                        <ol style="margin-left: 20px; line-height: 1.6;">
+                            <li>Inserisci le nuove foto nella cartella <strong>foto</strong> all'interno del progetto.
+                            </li>
+                            <li>Fai doppio clic sul file <strong>AggiornaGalleria.bat</strong>.</li>
+                            <li>La galleria del sito sarà aggiornata in automatico!</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // --- CONFIGURAZIONE ENDPOINT E CHIAVI ---
+        const API_URL = 'https://script.google.com/macros/s/AKfycbz8iCHyYVRr9PvFe6M_enahZXJBCBvz1WyBWYI42jSZAbMIGJOXVhIz-XqSn4snOVcD/exec';
+        const DRIVE_FOLDER_ID = '1tjsXSSHj1hswvtUEs2aKNqbpgV3wjAy3';
+        const API_KEY = 'AIzaSyDDwMrQXhL9oTzGgdKJO9KeXR24GatMluI';
+        // ATTENZIONE: DEVI INSERIRE IL TUO CLIENT_ID OAUTH 2.0 CREATO SU GOOGLE CLOUD CONSOLE
+        const CLIENT_ID = '740988936590-jgod7fnhet4kf9942g9s6t4uhe2oao89.apps.googleusercontent.com';
+
+        let secretPwd = '';
+        let driveAccessToken = null;
+        let tokenClient;
+        let selectedFiles = [];
+
+        // Inizializzazione Google Identity Services
+        window.onload = function () {
+            tokenClient = google.accounts.oauth2.initTokenClient({
+                client_id: CLIENT_ID,
+                scope: 'https://www.googleapis.com/auth/drive.file',
+                callback: (tokenResponse) => {
+                    if (tokenResponse && tokenResponse.access_token) {
+                        driveAccessToken = tokenResponse.access_token;
+                        document.getElementById('googleAuthCard').style.display = 'none';
+                        document.getElementById('dashboardCard').style.display = 'block';
+                        showToast('Connessione Drive stabilita!', 'success');
+                        initUploader();
+                    }
+                }
+            });
+        };
+
+        // 1. Login su Apps Script (Database)
+        async function loginDb() {
+            const pwd = document.getElementById('adminPwd').value;
+            if (!pwd) return showToast('Inserisci la password', 'error');
+
+            const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'adminLogin', pwd: pwd }) });
+            const json = await res.json();
+
+            if (json.success) {
+                secretPwd = pwd;
+                document.getElementById('loginCard').style.display = 'none';
+                document.getElementById('dashboardCard').style.display = 'block';
+                showToast('Accesso DB consentito', 'success');
+            } else {
+                showToast(json.error || 'Password errata', 'error');
+            }
+        }
+
+        // 2. Richiesta Token Drive
+        function requestDriveToken() {
+            if (!CLIENT_ID.includes("apps.googleusercontent.com")) {
+                showToast("Devi configurare il CLIENT_ID nel codice sorgente!", "error");
+                return;
+            }
+            tokenClient.requestAccessToken({ prompt: 'consent' });
+        }
+
+        // 3. Gestione UI Drag & Drop
+        function initUploader() {
+            const dropArea = document.getElementById('dropArea');
+            const fileInput = document.getElementById('fileInput');
+
+            ['dragenter', 'dragover'].forEach(e => dropArea.addEventListener(e, (ev) => { ev.preventDefault(); dropArea.style.borderColor = 'var(--accent-red)'; }));
+            ['dragleave', 'drop'].forEach(e => dropArea.addEventListener(e, (ev) => { ev.preventDefault(); dropArea.style.borderColor = ''; }));
+
+            dropArea.addEventListener('drop', (ev) => {
+                const files = Array.from(ev.dataTransfer.files).filter(f => f.type.startsWith('image/'));
+                addFiles(files);
+            });
+
+            fileInput.addEventListener('change', () => {
+                addFiles(Array.from(fileInput.files));
+                fileInput.value = '';
+            });
+        }
+
+        function addFiles(files) {
+            files.forEach(file => { if (!selectedFiles.find(f => f.name === file.name)) selectedFiles.push(file); });
+            renderPreviews();
+        }
+
+        function removeFile(index) {
+            selectedFiles.splice(index, 1);
+            renderPreviews();
+        }
+
+        function renderPreviews() {
+            const grid = document.getElementById('previewGrid');
+            grid.innerHTML = '';
+            selectedFiles.forEach((file, idx) => {
+                const div = document.createElement('div');
+                div.className = 'preview-item';
+                const img = document.createElement('img');
+                img.src = URL.createObjectURL(file);
+                const btn = document.createElement('button');
+                btn.className = 'remove-btn';
+                btn.innerHTML = '✕';
+                btn.onclick = (e) => { e.stopPropagation(); removeFile(idx); };
+                div.appendChild(img);
+                div.appendChild(btn);
+                grid.appendChild(div);
+            });
+        }
+
+        // 4. Esecuzione Upload Diretto Multipart tramite REST API v3
+        async function processDirectUploads() {
+            if (selectedFiles.length === 0) return showToast('Seleziona foto', 'error');
+            if (!driveAccessToken) return showToast('Token Drive mancante', 'error');
+
+            const btn = document.getElementById('btnUpload');
+            const bar = document.getElementById('progressBar');
+            const fill = document.getElementById('progressFill');
+
+            btn.disabled = true;
+            bar.style.display = 'block';
+
+            let uploadedCount = 0;
+
+            for (const file of selectedFiles) {
+                try {
+                    // A. Creazione del payload multipart
+                    const metadata = {
+                        name: file.name,
+                        parents: [DRIVE_FOLDER_ID]
+                    };
+
+                    const form = new FormData();
+                    form.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }));
+                    form.append('file', file);
+
+                    // B. Chiamata API Diretta ai server Google Drive (bypassa Apps Script)
+                    const driveRes = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=true&key=' + API_KEY, {
+                        method: 'POST',
+                        headers: {
+                            'Authorization': 'Bearer ' + driveAccessToken
+                        },
+                        body: form
+                    });
+
+                    const driveData = await driveRes.json();
+
+                    if (driveData.id) {
+                        // Creiamo il link diretto per la visualizzazione dell'immagine
+                        const driveDirectUrl = 'https://drive.google.com/uc?export=view&id=' + driveData.id;
+
+                        // C. Chiamata ad Apps Script SOLO per salvare il record nel database
+                        await fetch(API_URL, {
+                            method: 'POST',
+                            body: JSON.stringify({
+                                action: 'adminSaveDirectMedia',
+                                pwd: secretPwd,
+                                tipo: 'foto',
+                                url: driveDirectUrl,
+                                titolo: file.name
+                            })
+                        });
+
+                        // Opzionale: Permettere a chiunque di visualizzare il file tramite API
+                        await fetch(`https://www.googleapis.com/drive/v3/files/${driveData.id}/permissions?key=${API_KEY}`, {
+                            method: 'POST',
+                            headers: {
+                                'Authorization': 'Bearer ' + driveAccessToken,
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({ role: 'reader', type: 'anyone' })
+                        });
+                    } else {
+                        throw new Error("Impossibile recuperare l'ID del file Drive");
+                    }
+
+                } catch (err) {
+                    console.error("Errore nell'upload diretto:", err);
+                }
+
+                uploadedCount++;
+                fill.style.width = (uploadedCount / selectedFiles.length * 100) + '%';
+                btn.textContent = `📤 Elaborazione ${uploadedCount}/${selectedFiles.length}...`;
+            }
+
+            showToast(`${uploadedCount} foto caricate su Drive e salvate a DB!`, 'success');
+            selectedFiles = [];
+            renderPreviews();
+            bar.style.display = 'none';
+            fill.style.width = '0%';
+            btn.disabled = false;
+            btn.textContent = '📤 Esegui Upload Diretto';
+        }
+
+        function showToast(msg, type) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.className = 'toast ' + type + ' show';
+            setTimeout(() => t.className = 'toast', 3000);
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Per Voi, Giuseppe e Valentina | Carnevale di Trino 2026</title>
+    <meta name="description"
+        content="Un omaggio speciale a Giuseppe e Valentina, i capitani del Carnevale di Trino 2026. Galleria, video e dediche dal comitato.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Poppins:wght@400;700;900&family=Quicksand:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="styles.css">
+    <script src="foto.js"></script>
+</head>
+
+<body>
+
+    <nav id="navbar">
+        <div class="logo"><a href="index.html">Per Voi</a></div>
+        <div class="hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#lettera">La Lettera</a></li>
+            <li><a href="#galleria">I Vostri Scatti</a></li>
+            <li><a href="#comitato">Le Dediche</a></li>
+            <li><a href="galleria.html">Galleria Completa</a></li>
+            <li><a href="dediche.html">Tutte le Dediche</a></li>
+            <li><a href="contribuisci.html" style="color: var(--accent-red);">Contribuisci</a></li>
+        </ul>
+    </nav>
+
+    <header id="hero" style="background: url('hero.jpeg') center/cover no-repeat;">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 data-aos="fade-down" data-aos-duration="1000">Grazie di tutto,</h1>
+            <span class="handwritten-hero" data-aos="fade-left" data-aos-delay="300" data-aos-duration="1000">Giuseppe e
+                Valentina!</span>
+            <p data-aos="fade-up" data-aos-delay="600" data-aos-duration="1000">Questa è la vostra festa. Questo è il
+                vostro capolavoro.</p>
+            <a href="#lettera" class="btn" data-aos="zoom-in" data-aos-delay="900" data-aos-duration="1000">Leggete il
+                nostro grazie</a>
+        </div>
+    </header>
+
+    <section id="lettera" class="container">
+        <div class="letter-container" data-aos="fade-up">
+            <div class="letter-text">
+                <h2>Caro Capitano, Cara Castellana,</h2>
+
+                <p>Ci sono edizioni del Carnevale che passano, ed edizioni che restano scolpite nel cuore. Questo 2026
+                    appartiene a voi. Avete preso per mano la nostra tradizione e l'avete fatta brillare con un'energia
+                    che ha contagiato ogni singola strada di Trino e non solo!</p>
+
+                <p><strong>Caro Giuseppe</strong>, la tua instancabile guida, il tuo saper risolvere ogni problema
+                    dietro le quinte e la tua passione vulcanica sono stati il motore di questa immensa macchina
+                    festosa.</p>
+
+                <p><strong>Cara Valentina</strong>, la tua grazia, il tuo sorriso radioso anche nei momenti di
+                    stanchezza, e il modo in cui hai rappresentato lo spirito della nostra città sono stati la luce di
+                    questa sfilata.</p>
+
+                <p>Sappiamo quante notti insonni, quanti sacrifici e quanta pazienza ci sono dietro a tutto questo. Per
+                    questo, non volevamo semplicemente raccogliere delle foto su un disco rigido. Abbiamo creato questo
+                    spazio per voi. Scorrete queste immagini e riascoltate la musica dei video: in ogni sorriso della
+                    folla, in ogni coriandolo lanciato in aria, c'è il riflesso diretto della gioia che avete portato.
+                </p>
+
+                <p>Avete reso indimenticabile questo Carnevale. E noi non lo dimenticheremo.</p>
+
+                <div class="signature">Con immenso affetto,<br>La vostra Trino</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ANTEPRIMA DEDICHE -->
+    <section id="comitato" class="section-padding light-bg">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Le Vostre Dediche</h2>
+                <p>I pensieri e le parole che ci avete lasciato</p>
+            </div>
+
+            <div class="loader-container" id="comitatoPreviewLoader">
+                <div class="loader"></div>
+            </div>
+            <div class="comitato-preview-grid" id="comitatoPreviewGrid" style="display: none;" data-aos="fade-up"
+                data-aos-delay="200"></div>
+
+            <div class="cta-center" data-aos="zoom-in">
+                <a href="dediche.html" class="btn-outline">Scopri Tutte le Dediche →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ANTEPRIMA GALLERIA -->
+    <section id="galleria" class="section-padding">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>I Sorrisi che ci Avete Regalato</h2>
+                <p>Giuseppe, Valentina, cliccate su questi scatti: sono il frutto del vostro incredibile lavoro.</p>
+            </div>
+
+            <div class="loader-container" id="galleriaPreviewLoader">
+                <div class="loader"></div>
+            </div>
+            <div class="masonry-grid" id="galleriaPreviewGrid" style="display: none;" data-aos="fade-up"
+                data-aos-delay="200"></div>
+
+            <div class="cta-center" style="margin-top: 40px;" data-aos="zoom-in">
+                <a href="galleria.html" class="btn-outline">Vedi Tutta la Galleria →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIDEO -->
+    <section id="video" class="section-padding light-bg">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Riascoltate la Nostra Gioia</h2>
+                <p>Alzate il volume. Il rumore della festa, la musica, i carri: è tutto merito vostro.</p>
+            </div>
+
+            <div class="video-grid">
+                <div class="video-container" data-aos="fade-right">
+                    <iframe src="https://www.youtube.com/embed/QgVKVQkeCJ8?controls=1&rel=0"
+                        title="Video YouTube Carnevale 1" frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen></iframe>
+                </div>
+                <div class="video-container" data-aos="fade-left">
+                    <iframe src="https://www.youtube.com/embed/0hSFbQLFMp4?controls=1&rel=0"
+                        title="Video YouTube Carnevale 2" frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <span class="handwritten-footer">Grazie Ancora!</span>
+            <p>Carnevale di Trino 2026 - Un progetto per celebrare il nostro Capitano e la nostra Castellana.</p>
+            <div class="footer-links">
+                <a href="galleria.html">📸 Galleria</a>
+                <a href="dediche.html">❤️ Dediche</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox-modal" class="modal" style="display:none; align-items:center;">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="img-scelta">
+    </div>
+
+    <!-- Dedica Modal -->
+    <div id="dedica-modal" class="modal" style="display:none; align-items:center;">
+        <span class="close-dedica-modal close-modal">&times;</span>
+        <div class="modal-content-dedica container">
+            <div class="testo" id="dedica-modal-text"></div>
+            <div class="autore" id="dedica-modal-author"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== CONFIGURAZIONE =====
+        const API_URL = 'https://script.google.com/macros/s/AKfycbz8iCHyYVRr9PvFe6M_enahZXJBCBvz1WyBWYI42jSZAbMIGJOXVhIz-XqSn4snOVcD/exec'; // Inserisci l'URL del Web App dopo il deploy
+
+        document.addEventListener("DOMContentLoaded", function () {
+            // Nav scroll
+            const navbar = document.getElementById("navbar");
+            window.addEventListener("scroll", function () {
+                navbar.classList.toggle("scrolled", window.scrollY > 50);
+            });
+
+            // Hamburger
+            const hamburger = document.getElementById("hamburger");
+            const navLinks = document.getElementById("navLinks");
+            hamburger.addEventListener("click", () => {
+                hamburger.classList.toggle("active");
+                navLinks.classList.toggle("open");
+            });
+
+            // Lightbox
+            const modal = document.getElementById("lightbox-modal");
+            const modalImg = document.getElementById("img-scelta");
+            const closeBtn = document.querySelector(".close-modal");
+
+            function openLightbox(src) {
+                modal.style.display = "flex";
+                modalImg.src = src;
+                document.body.style.overflow = "hidden";
+            }
+            function closeLightbox() {
+                modal.style.display = "none";
+                modalImg.src = "";
+                document.body.style.overflow = "auto";
+            }
+
+            closeBtn.addEventListener("click", closeLightbox);
+            modal.addEventListener("click", (e) => { if (e.target === modal) closeLightbox(); });
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") {
+                    closeLightbox();
+                    if (document.getElementById("dedica-modal").style.display === "flex") {
+                        document.getElementById("dedica-modal").style.display = "none";
+                        document.body.style.overflow = "auto";
+                    }
+                }
+            });
+
+            window._openLightbox = openLightbox;
+
+            // Dedica Modal
+            const dedicaModal = document.getElementById("dedica-modal");
+            const btnCloseDedica = document.querySelector(".close-dedica-modal");
+            const textDedica = document.getElementById("dedica-modal-text");
+            const authDedica = document.getElementById("dedica-modal-author");
+
+            window.openDedicaModal = function (testo, autore) {
+                textDedica.innerText = '"' + testo + '"';
+                authDedica.innerText = "Da " + autore;
+                dedicaModal.style.display = "flex";
+                document.body.style.overflow = "hidden";
+            }
+
+            if (btnCloseDedica) {
+                btnCloseDedica.addEventListener("click", () => {
+                    dedicaModal.style.display = "none";
+                    document.body.style.overflow = "auto";
+                });
+            }
+
+            if (dedicaModal) {
+                dedicaModal.addEventListener("click", (e) => {
+                    if (e.target === dedicaModal) {
+                        dedicaModal.style.display = "none";
+                        document.body.style.overflow = "auto";
+                    }
+                });
+            }
+
+            // Carica dati dinamici
+            loadComitatoPreview();
+            loadGalleriaPreview();
+        });
+
+        async function loadComitatoPreview() {
+            const loader = document.getElementById("comitatoPreviewLoader");
+            const grid = document.getElementById("comitatoPreviewGrid");
+
+            try {
+                const res = await fetch(API_URL + '?action=getDediche');
+                const json = await res.json();
+                const membriRaw = (json.data || []).slice(0, 6); // Max 6
+
+                const membri = membriRaw.map(m => {
+                    const norm = {};
+                    for (let k in m) norm[k.toLowerCase().trim()] = m[k];
+                    return norm;
+                });
+
+                loader.style.display = "none";
+
+                if (membri.length === 0) {
+                    grid.style.display = "none";
+                    return;
+                }
+
+                grid.style.display = "grid";
+                grid.innerHTML = membri.map(m => {
+                    const testod = m.dedica || m.mess || m.messaggio || '';
+                    const safeTesto = testod.replace(/"/g, '&quot;');
+                    const safeNome = m.nome.replace(/"/g, '&quot;');
+                    return `
+                        <div class="membro-preview" data-testo="${safeTesto}" data-autore="${safeNome}" onclick="openDedicaModal(this.getAttribute('data-testo'), this.getAttribute('data-autore'))" style="cursor: pointer;">
+                            <div class="ruolo" style="max-height: 50px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;">"${testod}"</div>
+                            <div class="nome">Da ${m.nome}</div>
+                        </div>
+                    `;
+                }).join('');
+
+            } catch (err) {
+                console.error('Errore comitato preview:', err);
+                loader.style.display = "none";
+            }
+        }
+
+        async function loadGalleriaPreview() {
+            const loader = document.getElementById("galleriaPreviewLoader");
+            const grid = document.getElementById("galleriaPreviewGrid");
+
+            try {
+                const data = window.fotoData || [];
+                const allFoto = data.filter(m => m.tipo === 'foto');
+
+                // Prendi max 9 foto recenti
+                const preview = allFoto.slice(0, 9);
+
+                loader.style.display = "none";
+
+                if (preview.length === 0) {
+                    // Fallback con immagini placeholder
+                    grid.style.display = "block";
+                    grid.innerHTML = `
+                        <div class="masonry-item"><img src="img1.jpeg" class="lightbox-trigger"></div>
+                        <div class="masonry-item"><img src="img2.jpeg" class="lightbox-trigger"></div>
+                        <div class="masonry-item"><img src="img3.jpeg" class="lightbox-trigger"></div>
+                        <div class="masonry-item"><img src="img4.jpeg" class="lightbox-trigger"></div>
+                        <div class="masonry-item"><img src="img5.jpeg" class="lightbox-trigger"></div>
+                        <div class="masonry-item"><img src="img6.jpeg" class="lightbox-trigger"></div>
+                    `;
+                } else {
+                    grid.style.display = "block";
+                    grid.innerHTML = preview.map(p =>
+                        `<div class="masonry-item"><img src="${p.url}" alt="${p.titolo || 'Foto Carnevale'}" class="lightbox-trigger"></div>`
+                    ).join('');
+                }
+
+                // Bind lightbox
+                document.querySelectorAll("#galleriaPreviewGrid .lightbox-trigger").forEach(img => {
+                    img.addEventListener("click", function () {
+                        window._openLightbox(this.src);
+                    });
+                });
+
+            } catch (err) {
+                console.error('Errore galleria preview:', err);
+                loader.style.display = "none";
+                // Fallback con immagini placeholder
+                grid.style.display = "block";
+                grid.innerHTML = `
+                    <div class="masonry-item"><img src="img1.jpeg" class="lightbox-trigger"></div>
+                    <div class="masonry-item"><img src="img2.jpeg" class="lightbox-trigger"></div>
+                    <div class="masonry-item"><img src="img3.jpeg" class="lightbox-trigger"></div>
+                    <div class="masonry-item"><img src="img4.jpeg" class="lightbox-trigger"></div>
+                    <div class="masonry-item"><img src="img5.jpeg" class="lightbox-trigger"></div>
+                    <div class="masonry-item"><img src="img6.jpeg" class="lightbox-trigger"></div>
+                `;
+                document.querySelectorAll("#galleriaPreviewGrid .lightbox-trigger").forEach(img => {
+                    img.addEventListener("click", function () { window._openLightbox(this.src); });
+                });
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            AOS.init({
+                duration: 800,
+                once: true,
+                offset: 50
+            });
+        });
+    </script>
+</body>
+
+</html>
